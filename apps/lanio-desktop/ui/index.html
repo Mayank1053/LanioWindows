@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanio — Windows Media Server</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <div class="desktop-shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="24" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M11 10.5L18.5 14L11 17.5V10.5Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">LANIO</div>
+            <div class="brand-sub">WINDOWS HOST · v0.6.0</div>
+          </div>
+        </div>
+        <div id="server-pill" class="status-pill stopped">
+          <span class="dot"></span>
+          <span id="server-pill-text">STOPPED</span>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="Desktop Sections">
+        <button type="button" class="nav-btn active" data-tab="deck">◈ Server Deck</button>
+        <button type="button" class="nav-btn" data-tab="pairing">📱 Phone &amp; Stremio</button>
+        <button type="button" class="nav-btn" data-tab="console">▤ Screening Console</button>
+        <button type="button" class="nav-btn" data-tab="setup">⚙ Server Setup</button>
+      </nav>
+
+      <div class="rail-metrics">
+        <div class="metric-row">
+          <span>LAN IP</span>
+          <strong id="rail-lan-ip" class="mono">—</strong>
+        </div>
+        <div class="metric-row">
+          <span>ACTIVE STREAMS</span>
+          <strong id="rail-streams" class="mono">0</strong>
+        </div>
+        <div class="metric-row">
+          <span>FIREWALL</span>
+          <strong id="rail-firewall" class="mono">—</strong>
+        </div>
+      </div>
+
+      <div class="rail-controls">
+        <button id="btn-start-stop" type="button" class="btn btn-amber full">Start Server</button>
+        <div class="btn-pair">
+          <button id="btn-restart" type="button" class="btn btn-ghost sm">Restart</button>
+          <button id="btn-rescan" type="button" class="btn btn-ghost sm">Rescan</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="stage-head">
+        <div>
+          <h1 id="stage-title" class="stage-title">Server Deck</h1>
+          <p id="stage-subtitle" class="stage-sub">Manage your Windows media server, firewall rules, and phone remote access</p>
+        </div>
+        <div class="head-actions">
+          <button id="btn-open-phone-browser" type="button" class="btn btn-outline sm">Open Web Console ↗</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: SERVER DECK -->
+      <section id="tab-deck" class="tab-pane active">
+        <div id="wizard-callout" class="callout hidden">
+          <div>
+            <strong>Finish First-Time Setup</strong>
+            <p class="muted">Pick your Movies/TV folder and save your configuration to start serving over LAN.</p>
+          </div>
+          <button id="btn-goto-setup" type="button" class="btn btn-amber sm">Open Setup Wizard</button>
+        </div>
+
+        <div class="deck-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">SERVER RUNTIME</span>
+                <h2>Local Media Host</h2>
+              </div>
+              <span id="sleep-badge" class="chip">SLEEP GUARD IDLE</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-item"><dt>Media Root</dt><dd id="deck-media-path" class="mono">—</dd></div>
+              <div class="spec-item"><dt>Phone Remote URL</dt><dd id="deck-phone-url" class="mono amber">—</dd></div>
+              <div class="spec-item"><dt>mDNS Shortcut</dt><dd id="deck-mdns-url" class="mono">—</dd></div>
+              <div class="spec-item"><dt>Stremio Manifest</dt><dd id="deck-manifest-url" class="mono">—</dd></div>
+              <div class="spec-item"><dt>Config File</dt><dd id="deck-config-path" class="mono">—</dd></div>
+            </dl>
+            <div class="card-actions">
+              <button id="btn-copy-phone" type="button" class="btn btn-amber sm">Copy Phone URL</button>
+              <button id="btn-copy-manifest" type="button" class="btn btn-ghost sm">Copy Stremio URL</button>
+              <button id="btn-show-qr" type="button" class="btn btn-ghost sm">Show QR Codes</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">WINDOWS INTEGRATION</span>
+                <h2>Firewall &amp; Host Behavior</h2>
+              </div>
+              <span id="fw-chip" class="chip">CHECKING</span>
+            </div>
+            <p class="muted">Windows Firewall blocks incoming LAN connections by default. Allow your Lanio port on Private networks so your phone and TV can reach it.</p>
+            <div class="fw-bar">
+              <button id="btn-allow-firewall" type="button" class="btn btn-outline sm">Allow Port in Windows Firewall</button>
+            </div>
+
+            <div class="prefs-list">
+              <label class="toggle-row">
+                <input id="pref-autostart-server" type="checkbox">
+                <span>Auto-start media server when Lanio launches</span>
+              </label>
+              <label class="toggle-row">
+                <input id="pref-minimize-tray" type="checkbox">
+                <span>Minimize to system tray when closing window</span>
+              </label>
+              <label class="toggle-row">
+                <input id="pref-sleep-guard" type="checkbox">
+                <span>Keep laptop awake while streaming video</span>
+              </label>
+              <label class="toggle-row">
+                <input id="pref-win-startup" type="checkbox">
+                <span>Launch Lanio automatically when Windows starts</span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: PHONE & STREMIO PAIRING -->
+      <section id="tab-pairing" class="tab-pane">
+        <div class="qr-grid">
+          <article class="card qr-card">
+            <span class="eyebrow">PHONE BROWSER REMOTE</span>
+            <h2>Manage Media From Your Phone</h2>
+            <p class="muted">Connect your phone to the same Wi-Fi and scan this QR code to open Lanio's mobile console in Safari or Chrome.</p>
+            <div id="qr-phone-box" class="qr-box"></div>
+            <code id="qr-phone-url" class="url-pill"></code>
+            <button id="btn-qr-copy-phone" type="button" class="btn btn-amber sm">Copy Phone URL</button>
+          </article>
+
+          <article class="card qr-card">
+            <span class="eyebrow">STREMIO ADD-ON</span>
+            <h2>Install in Stremio</h2>
+            <p class="muted">Paste this manifest URL into Stremio's Add-on search bar on your TV, phone, or PC.</p>
+            <div id="qr-stremio-box" class="qr-box"></div>
+            <code id="qr-stremio-url" class="url-pill"></code>
+            <button id="btn-qr-copy-stremio" type="button" class="btn btn-outline sm">Copy Manifest URL</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: EMBEDDED SCREENING ROOM CONSOLE -->
+      <section id="tab-console" class="tab-pane">
+        <div id="console-stopped" class="card empty-console hidden">
+          <h2>Server Is Stopped</h2>
+          <p class="muted">Start the media server from the left panel to open the Screening Room library, file explorer, TMDB rematching, and live logs.</p>
+          <button id="btn-console-start" type="button" class="btn btn-amber">Start Server Now</button>
+        </div>
+        <iframe id="console-frame" class="console-frame hidden" title="Lanio Screening Room Console"></iframe>
+      </section>
+
+      <!-- TAB 4: SERVER SETUP & CONFIG -->
+      <section id="tab-setup" class="tab-pane">
+        <form id="setup-form" class="card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">MEDIA SERVER BUILDER</span>
+              <h2>Server Configuration</h2>
+            </div>
+            <button id="btn-import-env" type="button" class="btn btn-ghost sm">Import existing .env…</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="f-media-path">Primary Media Folder</label>
+              <div class="path-picker">
+                <input id="f-media-path" type="text" required placeholder="E:\Entertainment">
+                <button id="btn-browse-folder" type="button" class="btn btn-outline sm">Browse…</button>
+              </div>
+              <small>Movies and TV series folders inside this path are indexed and streamed over LAN.</small>
+            </div>
+
+            <div class="field span-2">
+              <div class="extra-head">
+                <label>Additional Media Folders (Optional — drives, TV, Anime)</label>
+                <button id="btn-add-extra-folder" type="button" class="btn btn-ghost sm">+ Add Folder…</button>
+              </div>
+              <div id="extra-folders-list" class="extra-folders-list"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-port">HTTP Port</label>
+              <input id="f-port" type="number" min="1" max="65535" required>
+            </div>
+
+            <div class="field">
+              <label for="f-scan-cron">Scheduled Rescan Cron (Optional)</label>
+              <input id="f-scan-cron" type="text" placeholder="0 3 * * *">
+            </div>
+
+            <div class="field span-2">
+              <label for="f-base-url">LAN Stream Base URL</label>
+              <input id="f-base-url" type="url" placeholder="http://192.168.1.10:8078">
+              <small>Auto-filled with your detected Wi-Fi IP so phones and TVs can reach your laptop.</small>
+            </div>
+
+            <div class="field">
+              <label for="f-tmdb-key">TMDB API Key <span id="f-tmdb-status" class="muted"></span></label>
+              <input id="f-tmdb-key" type="password" placeholder="Leave blank to keep existing key">
+            </div>
+
+            <div class="field">
+              <label for="f-password">Console &amp; Add-on Password <span id="f-pw-status" class="muted"></span></label>
+              <input id="f-password" type="password" placeholder="Optional LAN password">
+            </div>
+
+            <div class="field span-2">
+              <label for="f-public-url">Public / HTTPS URL (Optional)</label>
+              <input id="f-public-url" type="url" placeholder="https://lanio.yourdomain.com">
+            </div>
+
+            <div class="field span-2">
+              <label for="f-poster-url">Custom Poster Template (Optional)</label>
+              <input id="f-poster-url" type="text" placeholder="https://btttr.cc/poster/imdb/poster-default/{imdb_id}.jpg">
+            </div>
+
+            <div class="field span-2 checks">
+              <label class="toggle-row">
+                <input id="f-unmatched" type="checkbox">
+                <span>Include unmatched local videos in a separate Stremio catalog</span>
+              </label>
+              <label class="toggle-row">
+                <input id="f-clear-pw" type="checkbox">
+                <span>Remove password protection on save</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <span id="f-cfg-path" class="mono muted"></span>
+            <button type="submit" class="btn btn-amber">Save &amp; Apply Configuration</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-box" class="toast-box" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

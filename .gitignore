@@ -1,0 +1,21 @@
+# Build artifacts
+target/
+apps/lanio-desktop/src-tauri/gen/
+
+# Node / IDE / OS
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Local environment & runtime data
+.env
+.env.local
+.local/
+.lanio-tmdb-cache.json*
+tmdb-cache.json*
+config.json
+desktop.json

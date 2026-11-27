@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lanio-core",
+    "apps/lanio-desktop/src-tauri",
+]
